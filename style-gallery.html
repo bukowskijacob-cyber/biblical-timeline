@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style Gallery — The Same Moment, Three Ways</title>
+<style>
+:root{ --gold:#d4af37; --ink:#e8e6df; --dim:#9aa3b8; }
+*{box-sizing:border-box; margin:0; padding:0;}
+body{background:#07090f; color:var(--ink); font-family:Georgia, 'Palatino Linotype', serif; padding:40px 4vw 80px;}
+h1{font-weight:normal; color:#e9c46a; font-size:26px; letter-spacing:.06em; text-align:center;}
+.sub{text-align:center; color:var(--dim); font-size:13px; margin:8px 0 40px; letter-spacing:.04em;}
+.panel{max-width:1150px; margin:0 auto 64px;}
+.panel h2{font-weight:normal; font-size:19px; color:#fff; margin-bottom:4px;}
+.panel h2 b{color:#e9c46a; font-weight:normal;}
+.panel .desc{font-size:13px; color:var(--dim); line-height:1.6; margin-bottom:14px; max-width:860px;}
+.frame{border:1px solid #2a3654; border-radius:14px; overflow:hidden; background:#000;}
+.frame svg{display:block; width:100%; height:auto;}
+.tagrow{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;}
+.tag{font-size:11px; color:var(--dim); border:1px solid #2a3654; border-radius:14px; padding:3px 11px;}
+.tag.good{color:#8fd6a8; border-color:#2f5943;}
+
+@keyframes beamB{0%,100%{opacity:.72;}50%{opacity:1;}}
+@keyframes drift{from{transform:translateY(10px); opacity:.15;} 30%{opacity:.8;} to{transform:translateY(-34px); opacity:0;}}
+@keyframes torchf{0%,100%{opacity:.5;}42%{opacity:.7;}68%{opacity:.44;}}
+@keyframes slowzoom{from{transform:scale(1);} to{transform:scale(1.045);}}
+@keyframes gloryp{0%,100%{opacity:.85;}50%{opacity:1;}}
+#camB{animation:slowzoom 22s ease-in-out infinite alternate; transform-origin:600px 360px;}
+.beamB{animation:beamB 6.5s ease-in-out infinite;}
+.gloryB{animation:gloryp 5s ease-in-out infinite;}
+.torch{animation:torchf 3.1s ease-in-out infinite;}
+.mote{animation:drift 7s linear infinite;}
+@keyframes beamA{0%,100%{fill-opacity:.10;}50%{fill-opacity:.22;}}
+.beamA{animation:beamA 5.5s infinite ease-in-out;}
+</style>
+</head>
+<body>
+
+<h1>THE SAME MOMENT — THREE WAYS</h1>
+<div class="sub">Acts 7:55–56 · “Look! I see the heavens opened and the Son of Man standing at the right hand of God!”</div>
+
+<div class="panel">
+ <h2><b>Version A</b> — Illuminated silhouette <span style="color:var(--dim); font-size:13px;">(what's in the file now — baseline)</span></h2>
+ <div class="desc">Flat layered shapes, gold rim light, symbolic and stylized. Smallest file cost, easiest to produce for all 64 figures.</div>
+ <div class="frame" id="panelA"></div>
+ <div class="tagrow"><span class="tag good">~8 KB per scene</span><span class="tag">graphic / symbolic</span><span class="tag">fastest to build</span></div>
+</div>
+
+<div class="panel">
+ <h2><b>Version B</b> — Painterly chiaroscuro <span style="color:var(--dim); font-size:13px;">(the realistic one)</span></h2>
+ <div class="desc">Rembrandt-style darkness and light: volumetric beam with real glow, modeled figures with skin, robes, shadow-split faces and rim light, individual poses — one elder covering his ears, others pointing and rising — drifting dust in the light, a guttering torch, and a slow cinematic push-in. This is roughly the ceiling of hand-built vector realism.</div>
+ <div class="frame" id="panelB"></div>
+ <div class="tagrow"><span class="tag good">atmosphere &amp; emotion</span><span class="tag good">richest animation</span><span class="tag">~25–35 KB per scene</span><span class="tag">slower to produce (the pillar moments only)</span></div>
+</div>
+
+<div class="panel">
+ <h2><b>Version C</b> — Engraved plate <span style="color:var(--dim); font-size:13px;">(Gustave Doré / old family Bible)</span></h2>
+ <div class="desc">Ink on paper, hatched shading, radiating light rendered as engraved rays — the look of the classic 19th-century illustrated Bibles. Timeless and reverent; reads as a book plate rather than a film frame. Static by nature (subtle motion optional).</div>
+ <div class="frame" id="panelC" style="background:#ded2b6;"></div>
+ <div class="tagrow"><span class="tag good">timeless print feel</span><span class="tag">monochrome</span><span class="tag">~15 KB per scene</span></div>
+</div>
+
+<div class="panel">
+ <div class="desc" style="border-top:1px solid #2a3654; padding-top:18px; max-width:1150px;">
+ <b style="color:#e9c46a;">A fourth option exists:</b> true painted realism — AI-generated or licensed artwork embedded as images. It gives photographic drama but costs ~200–400 KB per scene (a 15-scene rollout adds ~4–6 MB to the file), can't animate beyond pans/fades, tends to drift in style between scenes, and puts a guessed-at face on everyone including Christ. It can also be mixed: painted stills for backdrops with vector light and figures animated on top.
+ </div>
+</div>
+
+<script>
+"use strict";
+
+/* ================= VERSION A — illuminated silhouette ================= */
+(function(){
+ let crowd="", fists="";
+ const seats=[[110,486],[168,478],[226,472],[284,467],[342,463],[400,461],[458,460]];
+ seats.forEach(([x,y],i)=>{
+  [x,1200-x].forEach(cx=>{
+   crowd+=`<circle cx="${cx}" cy="${y-34}" r="10" fill="#12182f"/><rect x="${cx-15}" y="${y-26}" width="30" height="44" rx="12" fill="#12182f"/>`;
+   if(i%2===0){
+    const d=cx<600?1:-1;
+    fists+=`<line x1="${cx+8*d}" y1="${y-30}" x2="${cx+26*d}" y2="${y-64}" stroke="#12182f" stroke-width="7" stroke-linecap="round"/><circle cx="${cx+28*d}" cy="${y-67}" r="7" fill="#12182f"/>`;
+   }
+  });
+ });
+ let rays="";
+ for(let i=0;i<14;i++){const a=i/14*Math.PI*2;
+  rays+=`<line x1="${(600+Math.cos(a)*104).toFixed(0)}" y1="${(128+Math.sin(a)*104).toFixed(0)}" x2="${(600+Math.cos(a)*136).toFixed(0)}" y2="${(128+Math.sin(a)*136).toFixed(0)}" stroke="#e9c46a" stroke-width="1" stroke-opacity="0.32"/>`;}
+ document.getElementById("panelA").innerHTML=`
+ <svg viewBox="0 0 1200 680" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="680" fill="#05070f"/>
+  <g opacity="0.26">
+   <rect x="0" y="500" width="1200" height="180" fill="#0c1124"/>
+   <path d="M120,500 v-150 a90,90 0 0 1 180,0 v150 Z" fill="#0a0f20" stroke="#26304f" stroke-width="1.5"/>
+   <path d="M900,500 v-150 a90,90 0 0 1 180,0 v150 Z" fill="#0a0f20" stroke="#26304f" stroke-width="1.5"/>
+   ${crowd}
+  </g>
+  <g opacity="0.16">${fists}</g>
+  <g class="gloryB">
+   <circle cx="600" cy="128" r="104" fill="#f2d98a" opacity="0.07"/>
+   <circle cx="600" cy="128" r="74" fill="#f2d98a" opacity="0.10"/>
+   <circle cx="600" cy="128" r="48" fill="#f8e9c0" opacity="0.16"/>
+   ${rays}
+   <path d="M600,96 C589,105 585,132 587,156 L613,156 C615,132 611,105 600,96 Z" fill="#fdf6dd"/>
+   <circle cx="600" cy="87" r="8.5" fill="#fdf6dd"/>
+   <line x1="590" y1="112" x2="574" y2="126" stroke="#fdf6dd" stroke-width="4" stroke-linecap="round"/>
+   <line x1="610" y1="112" x2="626" y2="126" stroke="#fdf6dd" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <polygon class="beamA" points="576,152 624,152 706,512 494,512" fill="#f6dfa0" fill-opacity="0.13"/>
+  <polygon class="beamA" points="591,152 609,152 649,512 551,512" fill="#f8e9c0" fill-opacity="0.2" style="animation-delay:1.4s"/>
+  <g>
+   <path d="M600,394 C583,406 576,450 580,507 L620,507 C624,450 617,406 600,394 Z" fill="#1a2342" stroke="#e9c46a" stroke-width="1" stroke-opacity="0.55"/>
+   <circle cx="602" cy="381" r="11" fill="#1a2342" stroke="#e9c46a" stroke-width="1" stroke-opacity="0.55"/>
+   <line x1="586" y1="414" x2="566" y2="436" stroke="#1a2342" stroke-width="7" stroke-linecap="round"/>
+   <line x1="614" y1="414" x2="634" y2="436" stroke="#1a2342" stroke-width="7" stroke-linecap="round"/>
+  </g>
+ </svg>`;
+})();
+
+/* ================= VERSION B — painterly chiaroscuro ================= */
+(function(){
+ const SKIN="#a67c52", SKINSH="#5e4025", SKINLIT="#d9ac74";
+
+ function elder(x, h, tone, tone2, pose, seed){
+  const g=530, top=g-h, d=x<600?1:-1;
+  const shx=x-d*6;
+  let s=`<g>`;
+  s+=`<path d="M${x-24},${g} C${x-28},${g-h*0.45} ${x-19},${top+34} ${x},${top+26} C${x+19},${top+34} ${x+28},${g-h*0.45} ${x+24},${g} Z" fill="${tone}"/>`;
+  s+=`<path d="M${shx-d*16},${g} C${shx-d*19},${g-h*0.45} ${shx-d*13},${top+38} ${x-d*2},${top+30} C${x-d*8},${top+52} ${shx-d*10},${g-h*0.5} ${shx-d*8},${g} Z" fill="#120b06" opacity="0.55"/>`;
+  s+=`<line x1="${x+d*17}" y1="${top+42}" x2="${x+d*13}" y2="${g-14}" stroke="#d9ad62" stroke-width="2.6" stroke-opacity="0.42" filter="url(#fB1)"/>`;
+  s+=`<ellipse cx="${x+d*2}" cy="${top+14}" rx="10" ry="12" fill="${SKIN}"/>`;
+  s+=`<path d="M${x+d*2},${top+2} A10,12 0 0 ${d>0?0:1} ${x+d*2},${top+26} L${x-d*8},${top+22} L${x-d*8},${top+6} Z" fill="${SKINSH}" opacity="0.85"/>`;
+  s+=`<ellipse cx="${x+d*6}" cy="${top+12}" rx="4" ry="6" fill="${SKINLIT}" opacity="0.55"/>`;
+  s+=`<path d="M${x-12},${top+10} C${x-14},${top-4} ${x+14},${top-4} ${x+12},${top+10} C${x+15},${top+22} ${x+13},${top+34} ${x+10},${top+40} L${x+16},${top+14} C${x+17},${top+2} ${x-17},${top+2} ${x-16},${top+14} L${x-10},${top+40} C${x-13},${top+34} ${x-15},${top+22} ${x-12},${top+10} Z" fill="${tone2}"/>`;
+  s+=`<path d="M${x-2},${top+22} C${x-1},${top+30} ${x+1},${top+34} ${x+d*3},${top+36} L${x+d*1},${top+24} Z" fill="#3f2c18" opacity="0.9"/>`;
+  if(pose==="point"){
+   s+=`<path d="M${x+d*12},${top+44} L${x+d*52},${top+30}" stroke="${tone}" stroke-width="11" stroke-linecap="round" fill="none"/>`;
+   s+=`<path d="M${x+d*12},${top+41} L${x+d*50},${top+27}" stroke="#caa25f" stroke-width="2" stroke-opacity="0.45" fill="none"/>`;
+   s+=`<circle cx="${x+d*56}" cy="${top+28}" r="4.6" fill="${SKIN}"/>`;
+  } else if(pose==="ears"){
+   s+=`<path d="M${x-13},${top+46} C${x-22},${top+30} ${x-18},${top+16} ${x-12},${top+10}" stroke="${tone}" stroke-width="10" stroke-linecap="round" fill="none"/>`;
+   s+=`<path d="M${x+13},${top+46} C${x+22},${top+30} ${x+18},${top+16} ${x+12},${top+10}" stroke="${tone}" stroke-width="10" stroke-linecap="round" fill="none"/>`;
+   s+=`<circle cx="${x-11}" cy="${top+11}" r="4.6" fill="${SKIN}"/><circle cx="${x+11}" cy="${top+11}" r="4.6" fill="${SKIN}"/>`;
+  } else if(pose==="fist"){
+   s+=`<path d="M${x+d*12},${top+46} L${x+d*34},${top-12}" stroke="${tone}" stroke-width="10" stroke-linecap="round" fill="none"/>`;
+   s+=`<circle cx="${x+d*36}" cy="${top-16}" r="5.6" fill="${SKIN}"/>`;
+   s+=`<path d="M${x+d*13},${top+43} L${x+d*32},${top-10}" stroke="#caa25f" stroke-width="1.8" stroke-opacity="0.4" fill="none"/>`;
+  }
+  s+=`</g>`;
+  return s;
+ }
+
+ let elders="";
+ elders+=elder(195,112,"#2a1f14","#4a3826","sit");
+ elders+=elder(292,126,"#33261a","#3a2c1e","point");
+ elders+=elder(388,140,"#251d22","#4a3828","ears");
+ elders+=elder(474,120,"#2d2418","#553f28","fist");
+ elders+=elder(726,124,"#2b2016","#4e3a24","fist");
+ elders+=elder(812,142,"#332a1e","#3a2c1e","point");
+ elders+=elder(908,128,"#241a12","#513d26","ears");
+ elders+=elder(1005,112,"#2e2318","#463522","sit");
+
+ let motes="";
+ for(let i=0;i<18;i++){
+  const x=520+Math.random()*160, y=180+Math.random()*330, r=(0.8+Math.random()*1.7).toFixed(1);
+  motes+=`<circle class="mote" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r}" fill="#f5e3b0" style="animation-delay:${(Math.random()*7).toFixed(1)}s; animation-duration:${(5+Math.random()*5).toFixed(1)}s"/>`;
+ }
+
+ let courses="";
+ for(let y=150; y<530; y+=38){
+  courses+=`<line x1="100" y1="${y}" x2="1100" y2="${y}" stroke="#241a10" stroke-width="1.4"/>`;
+  for(let x=100+((y/38)%2)*55; x<1100; x+=110){
+   courses+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+38}" stroke="#241a10" stroke-width="1"/>`;
+  }
+ }
+
+ document.getElementById("panelB").innerHTML=`
+ <svg viewBox="0 0 1200 680" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+   <linearGradient id="gWallB" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#221812"/><stop offset="1" stop-color="#0b0705"/>
+   </linearGradient>
+   <linearGradient id="gFloorB" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#1b120a"/><stop offset="1" stop-color="#090604"/>
+   </linearGradient>
+   <linearGradient id="gBeamB" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff3d4" stop-opacity="0.85"/>
+    <stop offset="0.55" stop-color="#f7dfa4" stop-opacity="0.34"/>
+    <stop offset="1" stop-color="#f0d090" stop-opacity="0.05"/>
+   </linearGradient>
+   <radialGradient id="gGloryB" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#fffdf2"/><stop offset="0.35" stop-color="#ffe9ad" stop-opacity="0.85"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
+   </radialGradient>
+   <radialGradient id="gPoolB" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#f4d896" stop-opacity="0.55"/><stop offset="1" stop-color="#f4d896" stop-opacity="0"/>
+   </radialGradient>
+   <radialGradient id="gTorchB" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#ff9a3c" stop-opacity="0.5"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/>
+   </radialGradient>
+   <radialGradient id="gVignB" cx="0.5" cy="0.42" r="0.75">
+    <stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.82"/>
+   </radialGradient>
+   <filter id="fB1" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.6"/></filter>
+   <filter id="fB6" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="6"/></filter>
+   <filter id="fB16" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="16"/></filter>
+  </defs>
+  <rect width="1200" height="680" fill="#0a0705"/>
+  <g id="camB">
+   <rect x="60" y="120" width="1080" height="420" fill="url(#gWallB)"/>
+   <g opacity="0.5">${courses}</g>
+   <path d="M240,540 v-170 a70,70 0 0 1 140,0 v170 Z" fill="#0d0805" opacity="0.85"/>
+   <path d="M820,540 v-170 a70,70 0 0 1 140,0 v170 Z" fill="#0d0805" opacity="0.85"/>
+   <polygon points="60,540 1140,540 1240,680 -40,680" fill="url(#gFloorB)"/>
+   <path d="M120,545 L1080,545 M170,565 L1030,565 M240,595 L960,595" stroke="#251808" stroke-width="1" opacity="0.5"/>
+   <path d="M100,538 C300,522 900,522 1100,538 L1100,548 C900,534 300,534 100,548 Z" fill="#160e07"/>
+   <path d="M100,538 C300,522 900,522 1100,538" stroke="#3a2a16" stroke-width="1.6" fill="none" opacity="0.8"/>
+
+   <circle class="torch" cx="1076" cy="300" r="120" fill="url(#gTorchB)"/>
+   <rect x="1068" y="292" width="7" height="44" rx="3" fill="#241407"/>
+   <ellipse class="torch" cx="1071" cy="284" rx="7" ry="13" fill="#ffb75e"/>
+   <ellipse cx="1071" cy="288" rx="3.4" ry="7" fill="#fff0c0"/>
+
+   <g class="gloryB">
+    <ellipse cx="600" cy="26" rx="240" ry="130" fill="url(#gGloryB)" filter="url(#fB16)"/>
+    <path d="M320,-20 C420,60 480,58 540,30 L560,-40 Z" fill="#0a0705" opacity="0.8" filter="url(#fB16)"/>
+    <path d="M880,-20 C780,62 720,58 660,30 L640,-40 Z" fill="#0a0705" opacity="0.8" filter="url(#fB16)"/>
+    <circle cx="600" cy="40" r="34" fill="#fffdf5" filter="url(#fB6)"/>
+    <path d="M600,18 C593,25 590,44 592,60 L608,60 C610,44 607,25 600,18 Z" fill="#fffef8" opacity="0.95"/>
+    <circle cx="600" cy="12" r="6" fill="#fffef8" opacity="0.95"/>
+   </g>
+
+   <polygon class="beamB" points="552,40 648,40 780,600 420,600" fill="url(#gBeamB)" filter="url(#fB6)"/>
+   <polygon class="beamB" points="580,40 620,40 688,600 512,600" fill="url(#gBeamB)" style="animation-delay:2s"/>
+   ${motes}
+   <ellipse cx="600" cy="588" rx="235" ry="44" fill="url(#gPoolB)"/>
+
+   ${elders}
+
+   <g>
+    <ellipse cx="600" cy="592" rx="66" ry="13" fill="#050302" opacity="0.8"/>
+    <ellipse cx="600" cy="470" rx="72" ry="105" fill="url(#gGloryB)" opacity="0.28" filter="url(#fB16)"/>
+    <path d="M572,592 C566,520 574,448 600,438 C626,448 634,520 628,592 Z" fill="#e8dcc2"/>
+    <path d="M582,592 C578,530 583,470 596,450 C588,486 586,540 590,592 Z" fill="#b9a888" opacity="0.8"/>
+    <path d="M612,470 C618,500 620,550 618,592 L624,592 C627,540 623,492 616,462 Z" fill="#fff6e0" opacity="0.85"/>
+    <path d="M586,452 L556,502" stroke="#e8dcc2" stroke-width="12" stroke-linecap="round" fill="none"/>
+    <path d="M614,452 L644,502" stroke="#f3e9cf" stroke-width="12" stroke-linecap="round" fill="none"/>
+    <circle cx="553" cy="507" r="5.5" fill="${SKIN}"/>
+    <circle cx="647" cy="507" r="5.5" fill="${SKINLIT}"/>
+    <ellipse cx="601" cy="424" rx="10" ry="11.5" fill="#d9b48a" transform="rotate(-14 601 424)"/>
+    <path d="M593,418 A10,11.5 0 0 1 610,414 L607,428 L595,428 Z" fill="#f7e3c4" transform="rotate(-14 601 424)"/>
+    <path d="M594,432 C597,437 605,437 608,432 L606,440 C602,442 599,442 596,440 Z" fill="#8a6844" opacity="0.7"/>
+    <path d="M590,414 C594,406 608,406 612,412" stroke="#6b4c2c" stroke-width="2" fill="none" opacity="0.6" transform="rotate(-14 601 424)"/>
+    <ellipse cx="604" cy="440" rx="14" ry="8" fill="#fff6e0" opacity="0.5" filter="url(#fB6)"/>
+   </g>
+
+   <path d="M-20,680 C120,600 260,590 380,640 L380,680 Z" fill="#030201"/>
+   <ellipse cx="205" cy="648" rx="60" ry="40" fill="#030201"/>
+   <path d="M1220,680 C1090,606 960,596 850,646 L850,680 Z" fill="#030201"/>
+   <ellipse cx="1010" cy="652" rx="64" ry="42" fill="#030201"/>
+  </g>
+  <rect width="1200" height="680" fill="url(#gVignB)"/>
+ </svg>`;
+})();
+
+/* ================= VERSION C — engraved plate ================= */
+(function(){
+ const INK="#2b2116";
+ let rays="";
+ for(let i=0;i<40;i++){
+  const a=Math.PI*(0.20+0.60*(i/39));
+  const x1=600+Math.cos(a)*90, y1=60+Math.sin(a)*70;
+  const L=140+((i*37)%160);
+  const x2=600+Math.cos(a)*(90+L), y2=60+Math.sin(a)*(70+L*0.9);
+  rays+=`<line x1="${x1.toFixed(0)}" y1="${y1.toFixed(0)}" x2="${x2.toFixed(0)}" y2="${y2.toFixed(0)}" stroke="${INK}" stroke-width="${(0.5+(i%3)*0.25).toFixed(2)}" opacity="0.7"/>`;
+ }
+ let clouds="";
+ [[300,120,90],[220,170,70],[900,120,95],[980,175,68],[360,80,60],[840,78,62]].forEach(([cx,cy,r])=>{
+  for(let k=0;k<4;k++){
+   clouds+=`<path d="M${cx-r},${cy} Q${cx-r*0.5},${cy-r*0.55+k*6} ${cx},${cy-k*4} Q${cx+r*0.5},${cy-r*0.55+k*6} ${cx+r},${cy}" fill="none" stroke="${INK}" stroke-width="0.9" opacity="${0.85-k*0.15}"/>`;
+  }
+ });
+ function inkFigure(x,h,pose){
+  const g=560, top=g-h, d=x<600?1:-1;
+  let s=`<path d="M${x-20},${g} C${x-24},${g-h*0.5} ${x-16},${top+30} ${x},${top+24} C${x+16},${top+30} ${x+24},${g-h*0.5} ${x+20},${g} Z" fill="url(#hatch2)" stroke="${INK}" stroke-width="1.3"/>`;
+  s+=`<circle cx="${x}" cy="${top+12}" r="10" fill="#ded2b6" stroke="${INK}" stroke-width="1.3"/>`;
+  s+=`<path d="M${x-9},${top+8} A10,10 0 0 1 ${x+9},${top+8}" fill="none" stroke="${INK}" stroke-width="1"/>`;
+  if(pose==="point") s+=`<path d="M${x+d*10},${top+40} L${x+d*46},${top+22}" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`;
+  if(pose==="fist") s+=`<path d="M${x+d*10},${top+42} L${x+d*30},${top-10}" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><circle cx="${x+d*32}" cy="${top-13}" r="4.4" fill="${INK}"/>`;
+  if(pose==="ears") s+=`<path d="M${x-12},${top+42} C${x-19},${top+26} ${x-16},${top+14} ${x-10},${top+8} M${x+12},${top+42} C${x+19},${top+26} ${x+16},${top+14} ${x+10},${top+8}" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`;
+  return s;
+ }
+ document.getElementById("panelC").innerHTML=`
+ <svg viewBox="0 0 1200 680" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+   <pattern id="hatch1" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
+    <rect width="6" height="6" fill="#ded2b6"/><line x1="0" y1="3" x2="6" y2="3" stroke="${INK}" stroke-width="0.8"/>
+   </pattern>
+   <pattern id="hatch2" width="4.4" height="4.4" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)">
+    <rect width="4.4" height="4.4" fill="#ded2b6"/><line x1="0" y1="2.2" x2="4.4" y2="2.2" stroke="${INK}" stroke-width="0.95"/>
+   </pattern>
+   <pattern id="hatch3" width="5" height="5" patternUnits="userSpaceOnUse">
+    <rect width="5" height="5" fill="#ded2b6"/>
+    <line x1="0" y1="2.5" x2="5" y2="2.5" stroke="${INK}" stroke-width="0.8"/>
+    <line x1="2.5" y1="0" x2="2.5" y2="5" stroke="${INK}" stroke-width="0.8"/>
+   </pattern>
+  </defs>
+  <rect width="1200" height="680" fill="#ded2b6"/>
+  <rect x="26" y="26" width="1148" height="596" fill="none" stroke="${INK}" stroke-width="2.4"/>
+  <rect x="34" y="34" width="1132" height="580" fill="none" stroke="${INK}" stroke-width="0.9"/>
+  <polygon points="34,34 1166,34 1166,240 760,614 440,614 34,260" fill="url(#hatch1)" opacity="0.55"/>
+  <polygon points="34,34 440,34 300,614 34,614" fill="url(#hatch3)" opacity="0.5"/>
+  <polygon points="1166,34 1166,614 900,614 1020,34" fill="url(#hatch3)" opacity="0.5"/>
+  <polygon points="520,34 680,34 800,614 400,614" fill="#ded2b6"/>
+  ${clouds}
+  ${rays}
+  <ellipse cx="600" cy="52" rx="86" ry="52" fill="#ded2b6"/>
+  <ellipse cx="600" cy="52" rx="86" ry="52" fill="none" stroke="${INK}" stroke-width="1"/>
+  <ellipse cx="600" cy="52" rx="62" ry="36" fill="none" stroke="${INK}" stroke-width="0.8" opacity="0.7"/>
+  <path d="M600,26 C594,32 591,46 593,58 L607,58 C609,46 606,32 600,26 Z" fill="none" stroke="${INK}" stroke-width="1.3"/>
+  <circle cx="600" cy="21" r="5" fill="none" stroke="${INK}" stroke-width="1.3"/>
+  <rect x="34" y="560" width="1132" height="54" fill="url(#hatch2)" opacity="0.75"/>
+  <line x1="34" y1="560" x2="1166" y2="560" stroke="${INK}" stroke-width="1.4"/>
+  ${inkFigure(210,120,"point")}
+  ${inkFigure(330,138,"ears")}
+  ${inkFigure(445,126,"fist")}
+  ${inkFigure(760,128,"fist")}
+  ${inkFigure(878,140,"point")}
+  ${inkFigure(995,118,"ears")}
+  <g>
+   <path d="M574,560 C570,498 578,438 600,428 C622,438 630,498 626,560 Z" fill="#ded2b6" stroke="${INK}" stroke-width="1.5"/>
+   <path d="M584,548 C581,500 586,452 598,440 M604,444 C614,462 618,516 616,552" fill="none" stroke="${INK}" stroke-width="0.8" opacity="0.8"/>
+   <path d="M586,442 L556,486" stroke="${INK}" stroke-width="1.5" fill="none"/>
+   <path d="M590,446 L562,490" stroke="${INK}" stroke-width="1.5" fill="none"/>
+   <path d="M614,442 L644,486 M610,446 L638,490" stroke="${INK}" stroke-width="1.5" fill="none"/>
+   <circle cx="601" cy="414" r="10" fill="#ded2b6" stroke="${INK}" stroke-width="1.5"/>
+   <path d="M593,410 A10,10 0 0 1 609,406" fill="none" stroke="${INK}" stroke-width="0.9"/>
+  </g>
+  <text x="600" y="648" text-anchor="middle" fill="${INK}" font-size="17" font-family="Georgia, serif" font-style="italic" letter-spacing="4">THE STONING OF STEPHEN — ACTS VII</text>
+ </svg>`;
+})();
+</script>
+</body>
+</html>
